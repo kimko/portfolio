@@ -32,7 +32,7 @@ function fbx(projectId, fbxName, thumbName, alt) {
 
 import projectsData from './projects.json';
 
-export const projects = projectsData.map(project => ({
+export const projects = projectsData.filter((project) => !project.hidden).map(project => ({
   ...project,
   hero: project.hero.type === 'img' 
     ? img(project.id, project.hero.name, project.hero.alt)

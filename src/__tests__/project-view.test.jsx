@@ -7,6 +7,8 @@ import { AppContent } from '../App';
 import theme from '../theme';
 import projectsData from '../data/projects.json';
 
+const shownProjects = projectsData.filter((project) => !project.hidden);
+
 vi.mock('../components/ModelViewer', () => ({
   default: () => <div data-testid="mock-model-viewer">3D Model</div>,
   preloadModel: async () => {},
@@ -46,7 +48,7 @@ describe('Home page structure', () => {
   it('lists projects newest first, with the last one added at the top', () => {
     renderAt('/');
     const titles = screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-    expect(titles).toEqual(projectsData.map((project) => project.title).toReversed());
+    expect(titles).toEqual(shownProjects.map((project) => project.title).toReversed());
   });
 
   it('shows materials on the cards but leaves techniques for the project details', () => {
@@ -57,7 +59,7 @@ describe('Home page structure', () => {
 
   it('marks the cards of projects that come with a 3D model', () => {
     renderAt('/');
-    const withModel = projectsData.filter((project) => project.images.some((image) => image.type !== 'img'));
+    const withModel = shownProjects.filter((project) => project.images.some((image) => image.type !== 'img'));
     expect(withModel.length).toBeGreaterThan(0);
     expect(screen.getAllByText('3D model')).toHaveLength(withModel.length);
   });
@@ -65,22 +67,22 @@ describe('Home page structure', () => {
   it('shows only laser projects when Laser is picked, and every project again from All', () => {
     renderAt('/');
     const titles = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
-    const laserTitles = projectsData.filter((project) => project.kind === 'laser').map((project) => project.title);
+    const laserTitles = shownProjects.filter((project) => project.kind === 'laser').map((project) => project.title);
     expect(laserTitles.length).toBeGreaterThan(0);
 
     fireEvent.click(screen.getByRole('button', { name: /^Laser/ }));
     expect(titles()).toEqual(laserTitles.toReversed());
 
     fireEvent.click(screen.getByRole('button', { name: /^All/ }));
-    expect(titles()).toHaveLength(projectsData.length);
+    expect(titles()).toHaveLength(shownProjects.length);
   });
 
   it('marks the chosen kind as pressed and counts the projects of each kind', () => {
     renderAt('/');
     const group = screen.getByRole('group', { name: 'Show projects' });
-    const woodCount = projectsData.filter((project) => project.kind === 'wood').length;
+    const woodCount = shownProjects.filter((project) => project.kind === 'wood').length;
 
-    const all = within(group).getByRole('button', { name: `All ${projectsData.length}` });
+    const all = within(group).getByRole('button', { name: `All ${shownProjects.length}` });
     const wood = within(group).getByRole('button', { name: `Wood ${woodCount}` });
     expect(all.getAttribute('aria-pressed')).toBe('true');
     expect(wood.getAttribute('aria-pressed')).toBe('false');
@@ -91,7 +93,7 @@ describe('Home page structure', () => {
   });
 
   it('still opens a project from its link when the filter hides its card', async () => {
-    const laserProject = projectsData.find((project) => project.kind === 'laser');
+    const laserProject = shownProjects.find((project) => project.kind === 'laser');
     const memory = renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: /^Wood/ }));
     expect(screen.queryByRole('heading', { level: 2, name: laserProject.title })).toBeNull();
@@ -99,6 +101,19 @@ describe('Home page structure', () => {
     memory.navigate(`/project/${laserProject.id}`);
 
     expect(await screen.findByRole('dialog', { name: laserProject.title })).toBeDefined();
+  });
+
+  it('leaves hidden projects off the site, even from a direct link', async () => {
+    const hiddenProjects = projectsData.filter((project) => project.hidden);
+    expect(hiddenProjects.length).toBeGreaterThan(0);
+    const memory = renderAt('/');
+
+    for (const project of hiddenProjects) {
+      expect(screen.queryByRole('heading', { level: 2, name: project.title })).toBeNull();
+      memory.navigate(`/project/${project.id}`);
+      await waitFor(() => expect(memory.history.at(-1)).toBe(`/project/${project.id}`));
+      expect(screen.queryByRole('dialog')).toBeNull();
+    }
   });
 
   it('gives every project a heading that links to its page', () => {

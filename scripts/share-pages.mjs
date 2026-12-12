@@ -67,7 +67,7 @@ export function sharePages(projects, manifest, { siteUrl = SITE_URL } = {}) {
     });
   };
 
-  for (const project of projects) {
+  for (const project of projects.filter((p) => !p.hidden)) {
     const projectRoute = `#/project/${project.id}`;
     addPage(project, `p/${project.id}/`, {
       key: project.hero.name,

@@ -28,6 +28,11 @@ describe('share pages', () => {
     expect(paths).toEqual(['p/bench/', 'p/bench/bench_preview/', 'p/bench/hero/', 'p/bench/detail-1/']);
   });
 
+  it('makes no pages for a hidden project', () => {
+    const paths = sharePages([bench, { ...bench, id: 'secret', hidden: true }], manifest).map((page) => page.path);
+    expect(paths.some((path) => path.startsWith('p/secret/'))).toBe(false);
+  });
+
   it('previews each photo with its own image and caption', () => {
     const page = pageAt(sharePages([bench], manifest), 'p/bench/detail-1/');
     expect(tag(page.html, 'og:image')).toBe('https://kimko.github.io/portfolio/p/bench/detail-1/preview.jpg');
