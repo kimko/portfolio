@@ -166,5 +166,21 @@
   "file-cabinet/IMG_1479.HEIC": {
     "photo": "detail-7",
     "sha1": "8879cbba7dff98f03d689f15315128d310eab1ed"
+  },
+  "deo-the-husky/deo_with_varnish.HEIC": {
+    "photo": "hero",
+    "sha1": "35e74fa5da262dc6fe8b1728549e5fe93dae7bf9"
+  },
+  "deo-the-husky/preview.png": {
+    "photo": "detail-1",
+    "sha1": "6af0ebda8c21c75f3b44ef2718b5f65b9382cac2"
+  },
+  "deo-the-husky/designs.png": {
+    "photo": "detail-2",
+    "sha1": "06d3b3d9b5200ad7bd4562fdef8e13223c8c5bde"
+  },
+  "deo-the-husky/dio_finished_no_varnish.HEIC": {
+    "photo": "detail-3",
+    "sha1": "229c1856032a8d1c55bb31c84d3e100e3f7c1363"
   }
 }

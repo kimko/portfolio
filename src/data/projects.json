@@ -396,5 +396,49 @@
       "Laser Cutting"
     ],
     "kind": "laser"
+  },
+  {
+    "id": "deo-the-husky",
+    "title": "Deo the Husky",
+    "kind": "laser",
+    "description": "Deo the husky, engraved on mahogany from a phone photo. My first photo engraving: the photo is split into three tones so his white face stays bare wood.",
+    "hero": {
+      "type": "img",
+      "name": "hero",
+      "alt": "Finished engraving of Deo on mahogany after varnishing",
+      "stage": "final"
+    },
+    "images": [
+      {
+        "type": "img",
+        "name": "detail-1",
+        "alt": "Photo of Deo beside its three-tone engraving trace",
+        "stage": "plan"
+      },
+      {
+        "type": "img",
+        "name": "detail-2",
+        "alt": "Four tone options for the engraving, three on wood and one on white board",
+        "stage": "plan"
+      },
+      {
+        "type": "img",
+        "name": "detail-3",
+        "alt": "Engraving of Deo on mahogany before the varnish",
+        "stage": "final"
+      },
+      {
+        "type": "img",
+        "name": "hero",
+        "alt": "Finished engraving of Deo on mahogany after varnishing",
+        "stage": "final"
+      }
+    ],
+    "materials": [
+      "Mahogany"
+    ],
+    "techniques": [
+      "Laser Engraving"
+    ]
   }
 ]
