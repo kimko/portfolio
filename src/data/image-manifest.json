@@ -268,5 +268,17 @@
       "full": "images-optimized/bourbon-trail-tray/full-detail-2.webp",
       "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA8APzmGuVOvKSWisAgB4CcJQBdgA3N9c6O7tmewAPyGiTQUIr69wug0bNEnxYZPdOFPv5qddGjk63ah625WsZeTprcVp6WBDVgYEIAAAA=="
     }
+  },
+  "first-player-dice": {
+    "hero": {
+      "thumb": "images-optimized/first-player-dice/thumb-hero.webp",
+      "full": "images-optimized/first-player-dice/full-hero.webp",
+      "blur": "data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAABQBACdASoUABsAPy2AtVOuqDYisAwCwCWJQBdmbkhfLIGyGv1JkKqKu1mwANm/70r7v7Gk2opoIQMk4tYjatrQn6XcMaNDdiYMRprrcDBjG42vu9t4RjDQsa0b59SfMzQAAAAA"
+    },
+    "detail-1": {
+      "thumb": "images-optimized/first-player-dice/thumb-detail-1.webp",
+      "full": "images-optimized/first-player-dice/full-detail-1.webp",
+      "blur": "data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAABwBACdASoUABQAPzmKu1WvKSYjKA1R4CcJaQAALHEI7RrsbZO4cdaDpppAAAD+6pbm0m1dTqPRAfrBNt1zRWvaiVpih2svdtBHwALmkzauudAdw/q2Q9DweM9Y1oFDUjSS/ax54diZ+joJ5nmcfjmMwQaS9Fk/edtAAAAA"
+    }
   }
 }

@@ -202,5 +202,13 @@
   "bourbon-trail-tray/bourbon_try_finished.HEIC": {
     "photo": "detail-2",
     "sha1": "7edc4f90f53499b7c863a21a9f0de33c55735690"
+  },
+  "first-player-dice/First Player Dice.HEIC": {
+    "photo": "hero",
+    "sha1": "713fc356fac7d48adab54bf4bd1667bd8d65a6e1"
+  },
+  "first-player-dice/dice-logo-2400.png": {
+    "photo": "detail-1",
+    "sha1": "e52373c21eb0050bb68c494ae1065f73151ec00e"
   }
 }

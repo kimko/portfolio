@@ -511,5 +511,38 @@
     "techniques": [
       "Laser Engraving"
     ]
+  },
+  {
+    "id": "first-player-dice",
+    "title": "First Player Dice",
+    "kind": "laser",
+    "description": "Four regular d6 with custom numbers that pick who goes first in a board game. Everyone rolls one die and the highest number goes first. The highest number can never tie, and every player has the same chance. They come in an engraved cotton bag.",
+    "hero": {
+      "type": "img",
+      "name": "hero",
+      "alt": "Four engraved wooden dice on their engraved cotton gift bag",
+      "stage": "final"
+    },
+    "images": [
+      {
+        "type": "img",
+        "name": "detail-1",
+        "alt": "Drawing of four d6 showing their custom numbers",
+        "stage": "plan"
+      },
+      {
+        "type": "img",
+        "name": "hero",
+        "alt": "Four engraved wooden dice on their engraved cotton gift bag",
+        "stage": "final"
+      }
+    ],
+    "materials": [
+      "Wood",
+      "Cotton"
+    ],
+    "techniques": [
+      "Laser Engraving"
+    ]
   }
 ]
