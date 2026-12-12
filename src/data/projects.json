@@ -25,7 +25,8 @@
       "Mortise & Tenon",
       "Milling",
       "Domino"
-    ]
+    ],
+    "kind": "wood"
   },
   {
     "id": "shaker-bench",
@@ -59,7 +60,8 @@
       "Frame & Panel",
       "Half-Blind Dovetails",
       "Domino"
-    ]
+    ],
+    "kind": "wood"
   },
   {
     "id": "shaker-nightstands",
@@ -115,7 +117,8 @@
     ],
     "techniques": [
       "Frame & Panel"
-    ]
+    ],
+    "kind": "wood"
   },
   {
     "id": "mcm-coffee-table",
@@ -161,7 +164,8 @@
     "techniques": [
       "Fusion 360",
       "Angled Joinery"
-    ]
+    ],
+    "kind": "wood"
   },
   {
     "id": "dresser",
@@ -252,7 +256,8 @@
       "Fusion 360",
       "Frame & Panel",
       "Drawers"
-    ]
+    ],
+    "kind": "wood"
   },
   {
     "id": "file-cabinet",
@@ -337,7 +342,8 @@
       "Maple",
       "Sapele"
     ],
-    "techniques": []
+    "techniques": [],
+    "kind": "wood"
   },
   {
     "id": "lake-dubay",
@@ -388,6 +394,7 @@
     ],
     "techniques": [
       "Laser Cutting"
-    ]
+    ],
+    "kind": "laser"
   }
 ]
