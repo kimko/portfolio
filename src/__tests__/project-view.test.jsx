@@ -139,6 +139,16 @@ describe('Project view', () => {
     await waitFor(() => expect(memory.history.at(-1)).toBe('/project/shaker-nightstands/image/2'));
   });
 
+  it('moves to the next photo on a swipe across the caption below the photo', async () => {
+    const memory = renderAt('/project/shaker-nightstands');
+    const caption = await screen.findByText(nightstandPhoto(1).alt);
+
+    fireEvent.touchStart(caption, { touches: [{ clientX: 300 }], changedTouches: [{ clientX: 300 }] });
+    fireEvent.touchEnd(caption, { touches: [], changedTouches: [{ clientX: 100 }] });
+
+    await waitFor(() => expect(memory.history.at(-1)).toBe('/project/shaker-nightstands/image/2'));
+  });
+
   it('does not change photos during a two-finger pinch', async () => {
     const memory = renderAt('/project/shaker-nightstands');
     const photo = await screen.findByRole('img', { name: nightstandPhoto(1).alt });

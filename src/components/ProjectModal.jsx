@@ -454,6 +454,9 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                         animate={{ opacity: imageLoaded ? 1 : 0 }}
                         exit={{ opacity: 0 }}
                         transition={{ duration: 0.25 }}
+                        onTouchStart={onSwipeStart}
+                        onTouchMove={onSwipeMove}
+                        onTouchEnd={onSwipeEnd}
                         position="absolute"
                         inset={0}
                         p={{ base: 0, md: 4 }}
@@ -467,9 +470,6 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                           drag={zoomLevel > 1}
                           dragConstraints={{ left: -300, right: 300, top: -300, bottom: 300 }}
                           dragElastic={0.1}
-                          onTouchStart={onSwipeStart}
-                          onTouchMove={onSwipeMove}
-                          onTouchEnd={onSwipeEnd}
                           animate={{ scale: zoomLevel }}
                           transition={{ duration: 0.3 }}
                           style={{ cursor: zoomLevel > 1 ? 'grab' : 'default' }}
