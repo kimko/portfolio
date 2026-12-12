@@ -269,6 +269,18 @@ describe('Project view', () => {
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
   });
 
+  it('hides the details sheet from its close button on mobile and returns to the title', async () => {
+    renderAt('/project/shaker-bench');
+    const toggle = await screen.findByRole('button', { name: /Shaker Style Bench/ });
+    fireEvent.click(toggle);
+
+    fireEvent.click(await screen.findByRole('button', { name: 'Hide details' }));
+
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+    expect(document.activeElement).toBe(toggle);
+    expect(screen.getByRole('dialog')).toBeDefined();
+  });
+
   it('shows the project description straight away on desktop', async () => {
     useDesktopLayout();
     renderAt('/project/shaker-bench');

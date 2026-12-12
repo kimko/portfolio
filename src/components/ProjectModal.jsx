@@ -12,6 +12,7 @@ import {
   Grid,
   HStack,
   Button,
+  CloseButton,
   IconButton,
   useBreakpointValue,
   useToast,
@@ -226,6 +227,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   const isDesktop = useBreakpointValue({ base: false, md: true });
 
   const titleRef = useRef(null);
+  const detailsToggleRef = useRef(null);
   const swipeStartX = useRef(null);
 
   const [detailsChoice, setDetailsChoice] = useState(null);
@@ -387,6 +389,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
               _focus={{ outline: 'none' }}
             >
               <Button
+                ref={detailsToggleRef}
                 variant="onDark"
                 borderRadius="full"
                 bg="rgba(21, 19, 15, 0.7)"
@@ -529,9 +532,22 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                       borderTop="1px solid"
                       borderColor="night.line"
                       px={5}
-                      pt={5}
+                      pt={3}
                       pb={6}
                     >
+                      <Flex justify="flex-end" mr={-2}>
+                        <CloseButton
+                          aria-label="Hide details"
+                          borderRadius="full"
+                          color="night.ink"
+                          _hover={{ bg: 'night.hover' }}
+                          _focusVisible={focusRing}
+                          onClick={() => {
+                            setDetailsChoice(false);
+                            detailsToggleRef.current.focus();
+                          }}
+                        />
+                      </Flex>
                       <ProjectDetails project={activeProject} />
                     </MotionBox>
                   )}
