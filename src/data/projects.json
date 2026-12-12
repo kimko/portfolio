@@ -395,7 +395,8 @@
     "techniques": [
       "Laser Cutting"
     ],
-    "kind": "laser"
+    "kind": "laser",
+    "hidden": true
   },
   {
     "id": "deo-the-husky",
