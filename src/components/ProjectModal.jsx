@@ -252,6 +252,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   const photoGroups = activeProject ? groupPhotos(activeProject.images) : [];
   const currentPhase = photoGroups.length > 1 && currentImage ? phaseOf(currentImage) : null;
   const imageKey = currentImage ? currentImage.url || currentImage.full : null;
+  const showStepButtons = isDesktop || currentImage?.is3D;
 
   const [loadedModels, setLoadedModels] = useState(() => new Set());
   const isShown = (image, index) => !image.is3D || loadedModels.has(image.url) || index === selectedIndex;
@@ -495,7 +496,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   </>
                 )}
 
-                {isDesktop && previousIndex !== undefined && (
+                {showStepButtons && previousIndex !== undefined && (
                   <StepButton
                     side="left"
                     label="Previous photo"
@@ -503,7 +504,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                     onClick={() => showImage(previousIndex)}
                   />
                 )}
-                {isDesktop && nextIndex !== undefined && (
+                {showStepButtons && nextIndex !== undefined && (
                   <StepButton
                     side="right"
                     label="Next photo"

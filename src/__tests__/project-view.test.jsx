@@ -123,6 +123,15 @@ describe('Project view', () => {
     expect(screen.queryByRole('button', { name: 'Previous photo' })).toBeNull();
   });
 
+  it('offers previous and next buttons on mobile while a 3D model is showing, as dragging turns the model', async () => {
+    const memory = renderAt('/project/dresser/image/2');
+    expect(await screen.findByTestId('mock-model-viewer')).toBeDefined();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Previous photo' }));
+    await waitFor(() => expect(memory.history.at(-1)).toBe('/project/dresser'));
+    expect(screen.queryByRole('button', { name: 'Next photo' })).toBeNull();
+  });
+
   it('leaves pinch-zoom to the browser while a photo is at normal size', async () => {
     renderAt('/project/shaker-nightstands');
     const photo = await screen.findByRole('img', { name: nightstandPhoto(1).alt });
