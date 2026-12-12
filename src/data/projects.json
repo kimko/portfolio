@@ -440,5 +440,38 @@
     "techniques": [
       "Laser Engraving"
     ]
+  },
+  {
+    "id": "oak-leaf-ornament",
+    "title": "Oak Leaf Ornament",
+    "kind": "laser",
+    "description": "An American white oak leaf ornament, laser cut from thin plywood. The leaf is about 4 inches tall, 5.5 inches with its stem.",
+    "hero": {
+      "type": "img",
+      "name": "hero",
+      "alt": "Two finished leaf ornaments engraved for Xmas 2026, names blurred",
+      "stage": "final"
+    },
+    "images": [
+      {
+        "type": "img",
+        "name": "detail-1",
+        "alt": "Leaf shape on wood beside its cut line in red",
+        "stage": "plan"
+      },
+      {
+        "type": "img",
+        "name": "hero",
+        "alt": "Two finished leaf ornaments engraved for Xmas 2026, names blurred",
+        "stage": "final"
+      }
+    ],
+    "materials": [
+      "Plywood"
+    ],
+    "techniques": [
+      "Laser Cutting",
+      "Laser Engraving"
+    ]
   }
 ]

@@ -239,5 +239,17 @@
       "full": "images-optimized/deo-the-husky/full-detail-3.webp",
       "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQBACdASoUABsAPzmUwFmvKiajqAgB4CcJQBdgAPm2BZDvCQjWuouFZEr9hcvUAAD+sIWw+aW7Ux193kYmHNshmCd2okBkAfACJx8+OwDtBTAxU7IcLuIZAC9M09BVx4xeuy+QvkyUV8psWvsrk6Ey8/IDBuxC9TbMzXvALJrqx/H3Va9hPDLKY9AbXoSkq6564NlUGWpjAAAA"
     }
+  },
+  "oak-leaf-ornament": {
+    "hero": {
+      "thumb": "images-optimized/oak-leaf-ornament/thumb-hero.webp",
+      "full": "images-optimized/oak-leaf-ornament/full-hero.webp",
+      "blur": "data:image/webp;base64,UklGRoYAAABXRUJQVlA4IHoAAABQBACdASoUABsAPzmQvlevKaYjqAqp4CcJQBYdgS7RW4Vxs9qjk3edxn4AAM4jXjjvTf5rEiD6bgglNjCPAUTFCdAUnH+4tVs8QvX9iTVh/WFVO2j6lVnez0hI5xt0H8M6U7PFcR00eYIo4MhY9f7nkQKyyIUgvAAAAA=="
+    },
+    "detail-1": {
+      "thumb": "images-optimized/oak-leaf-ornament/thumb-detail-1.webp",
+      "full": "images-optimized/oak-leaf-ornament/full-detail-1.webp",
+      "blur": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBQCdASoUAB0APzmSwFmvKaajqAgB4CcJZgC06YxYRmvBC9cDF7V7UB81t4Fvt7jOAAD+5z7k+XDuTJes3S/NVuzAJVrGkxBBDVwXhk5oz5WLkSjMACMpUQl/PsMF6pnObHXzSO33ZzV+az6ntpRc4pCNed72CdQ03puCeVqgcmdtLVw3e+Ub6ci1woH8zq1Z2bY1Khv1zurRh7jvYg4E07ODUgT45aqtzoMCEBhJvjcfm78z4I6BOVOTywm2RJGMOA/sVdXc1jGAAAA="
+    }
   }
 }

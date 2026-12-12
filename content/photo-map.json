@@ -182,5 +182,13 @@
   "deo-the-husky/dio_finished_no_varnish.HEIC": {
     "photo": "detail-3",
     "sha1": "229c1856032a8d1c55bb31c84d3e100e3f7c1363"
+  },
+  "oak-leaf-ornament/oak-leaf-ornament-blurred.jpg": {
+    "photo": "hero",
+    "sha1": "5a2402529e214464fdafc6b26ccab149f6ee3013"
+  },
+  "oak-leaf-ornament/preview.png": {
+    "photo": "detail-1",
+    "sha1": "fddcb08daa554cfd46ea37a14ac5c3f71ee1ecc3"
   }
 }
