@@ -228,12 +228,14 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   const titleRef = useRef(null);
   const swipeStartX = useRef(null);
 
-  const [showDetails, setShowDetails] = useState(false);
+  const [detailsChoice, setDetailsChoice] = useState(null);
   const [wasOpen, setWasOpen] = useState(isOpen);
   if (wasOpen !== isOpen) {
     setWasOpen(isOpen);
-    if (!isOpen) setShowDetails(false);
+    if (!isOpen) setDetailsChoice(null);
   }
+  const showDetails = detailsChoice ?? !!isDesktop;
+  const detailsSheetOpen = showDetails && !isDesktop;
 
   const [prevProject, setPrevProject] = useState(project);
   useEffect(() => {
@@ -354,8 +356,8 @@ export default function ProjectModal({ project, isOpen, onClose }) {
       size="full"
       allowPinchZoom
       initialFocusRef={titleRef}
-      closeOnEsc={!showDetails}
-      onEsc={() => setShowDetails(false)}
+      closeOnEsc={!detailsSheetOpen}
+      onEsc={detailsSheetOpen ? () => setDetailsChoice(false) : undefined}
     >
       <ModalOverlay bg="night.bg" />
       <ModalContent bg="night.bg" color="night.ink" borderRadius={0} m={0} h="100dvh" overflow="hidden">
@@ -390,7 +392,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 bg="rgba(21, 19, 15, 0.7)"
                 maxW="100%"
                 rightIcon={<InfoIcon />}
-                onClick={() => setShowDetails((open) => !open)}
+                onClick={() => setDetailsChoice(!showDetails)}
                 aria-expanded={showDetails}
                 aria-controls="project-details"
                 fontFamily="heading"
@@ -508,7 +510,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                 )}
 
                 <AnimatePresence>
-                  {showDetails && !isDesktop && (
+                  {detailsSheetOpen && (
                     <MotionBox
                       id="project-details"
                       initial={{ y: '100%' }}

@@ -241,7 +241,7 @@ describe('Project view', () => {
     expect(writeText).not.toHaveBeenCalled();
   });
 
-  it('hides the project description until the visitor asks for it', async () => {
+  it('hides the project description on mobile until the visitor asks for it', async () => {
     renderAt('/project/shaker-bench');
     const toggle = await screen.findByRole('button', { name: /Shaker Style Bench/ });
 
@@ -254,7 +254,7 @@ describe('Project view', () => {
     expect(await screen.findByText(/This Shaker-style bench was built/)).toBeDefined();
   });
 
-  it('closes the details before the project on Escape', async () => {
+  it('closes the details before the project on Escape on mobile', async () => {
     renderAt('/project/shaker-bench');
     const dialog = await screen.findByRole('dialog');
     const toggle = screen.getByRole('button', { name: /Shaker Style Bench/ });
@@ -264,6 +264,28 @@ describe('Project view', () => {
     fireEvent.keyDown(dialog, { key: 'Escape' });
     await waitFor(() => expect(toggle.getAttribute('aria-expanded')).toBe('false'));
     expect(screen.getByRole('dialog')).toBeDefined();
+
+    fireEvent.keyDown(dialog, { key: 'Escape' });
+    await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
+  });
+
+  it('shows the project description straight away on desktop', async () => {
+    useDesktopLayout();
+    renderAt('/project/shaker-bench');
+    const toggle = await screen.findByRole('button', { name: /Shaker Style Bench/ });
+
+    await waitFor(() => expect(toggle.getAttribute('aria-expanded')).toBe('true'));
+    expect(screen.getByText(/This Shaker-style bench was built/)).toBeDefined();
+
+    fireEvent.click(toggle);
+    expect(toggle.getAttribute('aria-expanded')).toBe('false');
+  });
+
+  it('closes the project on the first Escape on desktop, even with the details showing', async () => {
+    useDesktopLayout();
+    renderAt('/project/shaker-bench');
+    const dialog = await screen.findByRole('dialog');
+    await screen.findByText(/This Shaker-style bench was built/);
 
     fireEvent.keyDown(dialog, { key: 'Escape' });
     await waitFor(() => expect(screen.queryByRole('dialog')).toBeNull());
