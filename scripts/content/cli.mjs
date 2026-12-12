@@ -15,8 +15,8 @@ Look around
 
 Change things (add --dry-run to preview)
   new <project> --title <t> --description <d> --photo <file> --alt <text>
-      [--material <m>]... [--technique <t>]...
-  edit <project> [--title <t>] [--description <d>]
+      [--kind <wood|laser>] [--material <m>]... [--technique <t>]...
+  edit <project> [--title <t>] [--kind <wood|laser>] [--description <d>]
       [--add-material <m>]... [--remove-material <m>]...
       [--add-technique <t>]... [--remove-technique <t>]...
   add-photo <project> <file> --alt <text> [--cover] [--stage <s>] [--day <n>]
@@ -35,6 +35,7 @@ Add --json to status, list, tags or check for machine-readable output.`;
 
 const OPTIONS = {
   title: { type: 'string' },
+  kind: { type: 'string' },
   description: { type: 'string' },
   photo: { type: 'string' },
   preview: { type: 'string' },
@@ -95,6 +96,7 @@ function printProjects(projects) {
       });
       return [
         `${project.id}: ${project.title}`,
+        `  Kind: ${project.kind ?? 'not set'}`,
         `  Materials: ${project.materials.join(', ') || 'none'}`,
         `  Techniques: ${project.techniques.join(', ') || 'none'}`,
         '  Photos:',
@@ -145,6 +147,7 @@ async function main(argv) {
           id,
           {
             title: values.title,
+            kind: values.kind,
             description: values.description,
             photo: values.photo,
             alt: values.alt,
@@ -163,6 +166,7 @@ async function main(argv) {
           id,
           {
             title: values.title,
+            kind: values.kind,
             description: values.description,
             addMaterials: values['add-material'],
             removeMaterials: values['remove-material'],

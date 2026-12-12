@@ -2,6 +2,13 @@ export class ContentError extends Error {}
 
 const PROJECT_ID = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
+export const KINDS = ['wood', 'laser'];
+
+function checkKind(kind) {
+  if (!KINDS.includes(kind)) throw new ContentError(`"${kind}" isn't a kind of project. Use ${KINDS.join(' or ')}.`);
+  return kind;
+}
+
 export function findProject(projects, id) {
   const project = projects.find((p) => p.id === id);
   if (!project) {
@@ -28,7 +35,7 @@ function findPhoto(project, name) {
   return photo;
 }
 
-export function createProject(projects, { id, title, description, materials = [], techniques = [], cover }) {
+export function createProject(projects, { id, title, kind = 'wood', description, materials = [], techniques = [], cover }) {
   if (!PROJECT_ID.test(id)) {
     throw new ContentError(`"${id}" can't be a project id. Use lowercase letters, numbers and dashes, like walnut-desk.`);
   }
@@ -42,6 +49,7 @@ export function createProject(projects, { id, title, description, materials = []
   const project = {
     id,
     title,
+    kind: checkKind(kind),
     description,
     hero: coverPhoto,
     images: [coverPhoto],
@@ -76,6 +84,7 @@ function removeTags(current, removals, kind, projectId) {
 export function editProject(project, changes) {
   const updated = { ...project };
   if (changes.title !== undefined) updated.title = changes.title;
+  if (changes.kind !== undefined) updated.kind = checkKind(changes.kind);
   if (changes.description !== undefined) updated.description = changes.description;
   updated.materials = removeTags(project.materials ?? [], changes.removeMaterials ?? [], 'material', project.id);
   updated.materials = addTags(updated.materials, changes.addMaterials ?? [], 'material', project.id);

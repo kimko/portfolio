@@ -49,6 +49,16 @@ describe('editing tags', () => {
   });
 });
 
+describe('editing the kind of project', () => {
+  it('switches a project between wood and laser', () => {
+    expect(editProject(bench, { kind: 'laser' }).kind).toBe('laser');
+  });
+
+  it('refuses a kind it does not know', () => {
+    expect(() => editProject(bench, { kind: 'Laser' })).toThrow(/wood or laser/);
+  });
+});
+
 describe('naming new photos', () => {
   it('continues after the highest detail number in use', () => {
     expect(nextPhotoName(bench)).toBe('detail-2');
@@ -164,6 +174,15 @@ describe('new projects', () => {
     const projects = createProject([bench], { id: 'walnut-desk', ...details });
     expect(projects.map((p) => p.id)).toEqual(['bench', 'walnut-desk']);
     expect(projects[1].hero).toEqual({ type: 'img', name: 'hero', alt: 'Desk' });
+  });
+
+  it('makes a woodworking project unless told otherwise', () => {
+    expect(createProject([], { id: 'walnut-desk', ...details })[0].kind).toBe('wood');
+    expect(createProject([], { id: 'lake-map', kind: 'laser', ...details })[0].kind).toBe('laser');
+  });
+
+  it('refuses a kind of project it does not know', () => {
+    expect(() => createProject([], { id: 'walnut-desk', kind: 'metal', ...details })).toThrow(/wood or laser/);
   });
 
   it('refuses an id that already exists', () => {

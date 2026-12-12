@@ -1,6 +1,6 @@
 ---
 name: portfolio-content
-description: Add or update woodworking projects on the portfolio site - new photos, new projects, tags, descriptions, cover photos. Use whenever the user mentions new photos, a new project, changing tags or a description, or removing pictures. Drives the content tool (npm run content); never hand-edits the data files.
+description: Add or update woodworking and laser cutting projects on the portfolio site - new photos, new projects, tags, descriptions, cover photos. Use whenever the user mentions new photos, a new project, changing tags or a description, or removing pictures. Drives the content tool (npm run content); never hand-edits the data files.
 ---
 
 # Portfolio content
@@ -30,10 +30,10 @@ If nothing is new, ask what they want to change.
    - the cover photo (the clearest shot of the whole finished piece),
    - alt text for each photo: what it shows, in plain words, under about 12 words ("Walnut nightstand with the top drawer open"),
    - which photos to skip (blurry, duplicates).
-3. Ask for the title, the description, and the materials and techniques. Run `npm run content -- tags` and map their tags onto existing names where they mean the same thing ("dovetails" becomes "Half-Blind Dovetails" only if that's what they mean; ask when unsure). New names are fine when nothing matches.
+3. Ask for the title, whether it is woodworking or laser cutting (`--kind wood` or `--kind laser`; the site's Wood / Laser toggle uses it), the description, and the materials and techniques. Run `npm run content -- tags` and map their tags onto existing names where they mean the same thing ("dovetails" becomes "Half-Blind Dovetails" only if that's what they mean; ask when unsure). New names are fine when nothing matches.
 4. Create the project with the cover, then add the rest:
    ```
-   npm run content -- new <id> --title "<title>" --description "<text>" --photo <file> --alt "<alt>" --material "<m>" --technique "<t>"
+   npm run content -- new <id> --title "<title>" --kind <wood|laser> --description "<text>" --photo <file> --alt "<alt>" --material "<m>" --technique "<t>"
    npm run content -- set-stage <id> <plan|in-progress|final> hero
    npm run content -- add-photo <id> <file> --alt "<alt>" --stage <plan|in-progress|final>
    npm run content -- skip <id> <file>
@@ -57,6 +57,7 @@ Run `npm run content -- list <id>`, then apply only what the user asked:
 | Fix alt text | `set-alt <id> <photo> "<alt>"` |
 | Add or remove tags | `edit <id> --add-material "<m>" --remove-technique "<t>"` (options repeat) |
 | Change title or description | `edit <id> --title "<t>" --description "<text>"` |
+| Move between Wood and Laser | `edit <id> --kind <wood\|laser>` |
 
 ## 4. Finish
 
