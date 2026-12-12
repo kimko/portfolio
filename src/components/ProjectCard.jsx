@@ -15,6 +15,7 @@ export default function ProjectCard({ project, index }) {
   const [imgError, setImgError] = useState(false);
 
   const hero = project.hero;
+  const hasModel = project.images.some((image) => image.is3D);
 
   const prefetchAssets = () => {
     if (hero && hero.thumb) {
@@ -49,6 +50,27 @@ export default function ProjectCard({ project, index }) {
         borderRadius="4px"
         bg="line"
       >
+        {hasModel && (
+          <Box
+            position="absolute"
+            top={3}
+            left={3}
+            zIndex={2}
+            pointerEvents="none"
+            bg="rgba(21, 19, 15, 0.7)"
+            color="night.ink"
+            fontFamily="mono"
+            fontSize="xs"
+            fontWeight="500"
+            letterSpacing="0.08em"
+            textTransform="uppercase"
+            px={2}
+            py="2px"
+            borderRadius="2px"
+          >
+            3D model
+          </Box>
+        )}
         {imgError ? (
           <ImagePlaceholder />
         ) : (

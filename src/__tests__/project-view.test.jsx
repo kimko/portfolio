@@ -55,6 +55,13 @@ describe('Home page structure', () => {
     expect(screen.queryByText('Mortise & Tenon')).toBeNull();
   });
 
+  it('marks the cards of projects that come with a 3D model', () => {
+    renderAt('/');
+    const withModel = projectsData.filter((project) => project.images.some((image) => image.type !== 'img'));
+    expect(withModel.length).toBeGreaterThan(0);
+    expect(screen.getAllByText('3D model')).toHaveLength(withModel.length);
+  });
+
   it('gives every project a heading that links to its page', () => {
     renderAt('/');
     const heading = screen.getByRole('heading', { level: 2, name: 'MCM Coffee Table' });
