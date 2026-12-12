@@ -251,5 +251,22 @@
       "full": "images-optimized/oak-leaf-ornament/full-detail-1.webp",
       "blur": "data:image/webp;base64,UklGRtgAAABXRUJQVlA4IMwAAAAwBQCdASoUAB0APzmSwFmvKaajqAgB4CcJZgC06YxYRmvBC9cDF7V7UB81t4Fvt7jOAAD+5z7k+XDuTJes3S/NVuzAJVrGkxBBDVwXhk5oz5WLkSjMACMpUQl/PsMF6pnObHXzSO33ZzV+az6ntpRc4pCNed72CdQ03puCeVqgcmdtLVw3e+Ub6ci1woH8zq1Z2bY1Khv1zurRh7jvYg4E07ODUgT45aqtzoMCEBhJvjcfm78z4I6BOVOTywm2RJGMOA/sVdXc1jGAAAA="
     }
+  },
+  "bourbon-trail-tray": {
+    "hero": {
+      "thumb": "images-optimized/bourbon-trail-tray/thumb-hero.webp",
+      "full": "images-optimized/bourbon-trail-tray/full-hero.webp",
+      "blur": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAAAQBACdASoUAA8APzmEuVOvKKWisAgB4CcJbACdMoADfunuz3CXXIx9AAD90bwGV8kVF2p/oHSyCS82oRPGv1LU2J9r6l99HN3mUwKG2F344mOOX1tFlVK+C7nv/LXoib4EXEeGywb1vD3kOgaye+YagAA="
+    },
+    "detail-1": {
+      "thumb": "images-optimized/bourbon-trail-tray/thumb-detail-1.webp",
+      "full": "images-optimized/bourbon-trail-tray/full-detail-1.webp",
+      "blur": "data:image/webp;base64,UklGRkwAAABXRUJQVlA4IEAAAADQAwCdASoUAAkAPzmGuVOvKSWisAgB4CcJZQC7ACHpR/9m9mSRIAAA/t6rVmngRpY+W46KSInpaGyeB4INJAAA"
+    },
+    "detail-2": {
+      "thumb": "images-optimized/bourbon-trail-tray/thumb-detail-2.webp",
+      "full": "images-optimized/bourbon-trail-tray/full-detail-2.webp",
+      "blur": "data:image/webp;base64,UklGRmIAAABXRUJQVlA4IFYAAACQAwCdASoUAA8APzmGuVOvKSWisAgB4CcJQBdgA3N9c6O7tmewAPyGiTQUIr69wug0bNEnxYZPdOFPv5qddGjk63ah625WsZeTprcVp6WBDVgYEIAAAA=="
+    }
   }
 }

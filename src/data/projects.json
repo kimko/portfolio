@@ -473,5 +473,43 @@
       "Laser Cutting",
       "Laser Engraving"
     ]
+  },
+  {
+    "id": "bourbon-trail-tray",
+    "title": "Bourbon Trail Tray",
+    "kind": "laser",
+    "description": "A red oak tray for four Glencairn glasses, one for each distillery on the Bourbon Trail: Woodford Reserve, Castle & Key, Wild Turkey and Buffalo Trace. The pockets are drilled with a 2 inch Forstner bit, and an engraved route runs from Louisville to each one.",
+    "hero": {
+      "type": "img",
+      "name": "hero",
+      "alt": "Red oak tray holding four engraved Glencairn glasses filled with corn",
+      "stage": "final"
+    },
+    "images": [
+      {
+        "type": "img",
+        "name": "detail-1",
+        "alt": "Route layout linking a Louisville ring to the four distillery pockets",
+        "stage": "plan"
+      },
+      {
+        "type": "img",
+        "name": "detail-2",
+        "alt": "Red oak tray with four drilled pockets, distillery logos and route",
+        "stage": "final"
+      },
+      {
+        "type": "img",
+        "name": "hero",
+        "alt": "Red oak tray holding four engraved Glencairn glasses filled with corn",
+        "stage": "final"
+      }
+    ],
+    "materials": [
+      "Red Oak"
+    ],
+    "techniques": [
+      "Laser Engraving"
+    ]
   }
 ]

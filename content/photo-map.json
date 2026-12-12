@@ -190,5 +190,17 @@
   "oak-leaf-ornament/preview.png": {
     "photo": "detail-1",
     "sha1": "fddcb08daa554cfd46ea37a14ac5c3f71ee1ecc3"
+  },
+  "bourbon-trail-tray/bourbon_tray_with_glasses.HEIC": {
+    "photo": "hero",
+    "sha1": "8b1e7f8bdfe362d271e0743d8acfbc59cd1713c1"
+  },
+  "bourbon-trail-tray/route_preview.png": {
+    "photo": "detail-1",
+    "sha1": "296b0aeb01f6ac3d76cdfe8cf99ed3b2738b7087"
+  },
+  "bourbon-trail-tray/bourbon_try_finished.HEIC": {
+    "photo": "detail-2",
+    "sha1": "7edc4f90f53499b7c863a21a9f0de33c55735690"
   }
 }
