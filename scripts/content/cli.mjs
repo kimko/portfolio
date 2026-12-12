@@ -16,7 +16,7 @@ Look around
 Change things (add --dry-run to preview)
   new <project> --title <t> --description <d> --photo <file> --alt <text>
       [--kind <wood|laser>] [--material <m>]... [--technique <t>]...
-  edit <project> [--title <t>] [--kind <wood|laser>] [--description <d>]
+  edit <project> [--title <t>] [--kind <wood|laser>] [--hide | --show] [--description <d>]
       [--add-material <m>]... [--remove-material <m>]...
       [--add-technique <t>]... [--remove-technique <t>]...
   add-photo <project> <file> --alt <text> [--cover] [--stage <s>] [--day <n>]
@@ -43,6 +43,8 @@ const OPTIONS = {
   stage: { type: 'string' },
   day: { type: 'string' },
   cover: { type: 'boolean' },
+  hide: { type: 'boolean' },
+  show: { type: 'boolean' },
   material: { type: 'string', multiple: true },
   technique: { type: 'string', multiple: true },
   'add-material': { type: 'string', multiple: true },
@@ -95,7 +97,7 @@ function printProjects(projects) {
         return `    ${name}${cover}${stage}: ${image.alt}`;
       });
       return [
-        `${project.id}: ${project.title}`,
+        `${project.id}: ${project.title}${project.hidden ? ' (hidden from the site)' : ''}`,
         `  Kind: ${project.kind ?? 'not set'}`,
         `  Materials: ${project.materials.join(', ') || 'none'}`,
         `  Techniques: ${project.techniques.join(', ') || 'none'}`,
@@ -160,6 +162,7 @@ async function main(argv) {
     }
     case 'edit': {
       const [id] = needs(rest, 1, 'edit <project> [options]');
+      if (values.hide && values.show) throw new ContentError('Give --hide or --show, not both.');
       return changed(
         await commands.edit(
           paths,
@@ -167,6 +170,7 @@ async function main(argv) {
           {
             title: values.title,
             kind: values.kind,
+            hidden: values.hide ? true : values.show ? false : undefined,
             description: values.description,
             addMaterials: values['add-material'],
             removeMaterials: values['remove-material'],

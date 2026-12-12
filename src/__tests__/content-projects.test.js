@@ -59,6 +59,14 @@ describe('editing the kind of project', () => {
   });
 });
 
+describe('hiding a project', () => {
+  it('hides a project and shows it again without leaving a trace', () => {
+    const hidden = editProject(bench, { hidden: true });
+    expect(hidden.hidden).toBe(true);
+    expect(editProject(hidden, { hidden: false })).toEqual(bench);
+  });
+});
+
 describe('naming new photos', () => {
   it('continues after the highest detail number in use', () => {
     expect(nextPhotoName(bench)).toBe('detail-2');

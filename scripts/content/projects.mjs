@@ -85,6 +85,8 @@ export function editProject(project, changes) {
   const updated = { ...project };
   if (changes.title !== undefined) updated.title = changes.title;
   if (changes.kind !== undefined) updated.kind = checkKind(changes.kind);
+  if (changes.hidden === true) updated.hidden = true;
+  if (changes.hidden === false) delete updated.hidden;
   if (changes.description !== undefined) updated.description = changes.description;
   updated.materials = removeTags(project.materials ?? [], changes.removeMaterials ?? [], 'material', project.id);
   updated.materials = addTags(updated.materials, changes.addMaterials ?? [], 'material', project.id);

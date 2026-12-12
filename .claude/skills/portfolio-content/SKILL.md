@@ -58,6 +58,7 @@ Run `npm run content -- list <id>`, then apply only what the user asked:
 | Add or remove tags | `edit <id> --add-material "<m>" --remove-technique "<t>"` (options repeat) |
 | Change title or description | `edit <id> --title "<t>" --description "<text>"` |
 | Move between Wood and Laser | `edit <id> --kind <wood\|laser>` |
+| Hide a project from the site, or bring it back | `edit <id> --hide` / `edit <id> --show` (photos and data stay; `list` marks it hidden) |
 
 ## 4. Finish
 

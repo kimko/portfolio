@@ -144,7 +144,7 @@ export async function edit(paths, projectId, changes, { dryRun = false } = {}) {
   const state = await loadState(paths);
   const before = findProject(state.projects, projectId);
   const after = editProject(before, changes);
-  const changed = ['title', 'kind', 'description', 'materials', 'techniques'].filter(
+  const changed = ['title', 'kind', 'hidden', 'description', 'materials', 'techniques'].filter(
     (field) => JSON.stringify(before[field]) !== JSON.stringify(after[field])
   );
   if (changed.length === 0) throw new ContentError('Nothing to change. Give at least one of the edit options.');
