@@ -49,14 +49,6 @@ const Icon3D = () => (
   </svg>
 );
 
-const ImageIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" {...iconProps}>
-    <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
-    <circle cx="8.5" cy="8.5" r="1.5" />
-    <polyline points="21 15 16 10 5 21" />
-  </svg>
-);
-
 const ZoomInIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" {...iconProps}>
     <circle cx="11" cy="11" r="8" />
@@ -190,17 +182,19 @@ function StripThumb({ image, index, imageCount, isSelected, onSelect }) {
         backgroundPosition="center"
       >
         <Image src={image.thumb} alt="" w="100%" h="100%" objectFit="cover" />
-        <Box
-          position="absolute"
-          bottom="2px"
-          right="2px"
-          bg="rgba(0, 0, 0, 0.6)"
-          p="2px"
-          borderRadius="3px"
-          color="white"
-        >
-          {image.is3D ? <Icon3D /> : <ImageIcon />}
-        </Box>
+        {image.is3D && (
+          <Box
+            position="absolute"
+            bottom="2px"
+            right="2px"
+            bg="rgba(0, 0, 0, 0.6)"
+            p="2px"
+            borderRadius="3px"
+            color="white"
+          >
+            <Icon3D />
+          </Box>
+        )}
       </Box>
     </Box>
   );
