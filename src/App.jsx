@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ChakraProvider, Container } from '@chakra-ui/react';
 import { MotionConfig } from 'framer-motion';
 import { Router, useLocation } from 'wouter';
@@ -13,6 +13,8 @@ const siteTitle = 'Woodworks - Woodworking Portfolio';
 
 export function AppContent() {
   const [location, setLocation] = useLocation();
+  const [kind, setKind] = useState('all');
+  const shownProjects = kind === 'all' ? projects : projects.filter((p) => p.kind === kind);
 
   const match = location.match(/^\/project\/([^/]+)/);
   const projectId = match ? match[1] : null;
@@ -24,9 +26,9 @@ export function AppContent() {
 
   return (
     <Container maxW="1200px" py={{ base: 4, md: 10 }} px={{ base: 4, md: 8 }}>
-      <Header projectCount={projects.length} />
+      <Header projects={projects} kind={kind} onKindChange={setKind} />
       <main>
-        <ProjectGrid projects={projects} />
+        <ProjectGrid projects={shownProjects} />
       </main>
       <ProjectModal
         project={selectedProject}

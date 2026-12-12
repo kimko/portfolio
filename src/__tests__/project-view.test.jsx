@@ -62,6 +62,45 @@ describe('Home page structure', () => {
     expect(screen.getAllByText('3D model')).toHaveLength(withModel.length);
   });
 
+  it('shows only laser projects when Laser is picked, and every project again from All', () => {
+    renderAt('/');
+    const titles = () => screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent);
+    const laserTitles = projectsData.filter((project) => project.kind === 'laser').map((project) => project.title);
+    expect(laserTitles.length).toBeGreaterThan(0);
+
+    fireEvent.click(screen.getByRole('button', { name: /^Laser/ }));
+    expect(titles()).toEqual(laserTitles.toReversed());
+
+    fireEvent.click(screen.getByRole('button', { name: /^All/ }));
+    expect(titles()).toHaveLength(projectsData.length);
+  });
+
+  it('marks the chosen kind as pressed and counts the projects of each kind', () => {
+    renderAt('/');
+    const group = screen.getByRole('group', { name: 'Show projects' });
+    const woodCount = projectsData.filter((project) => project.kind === 'wood').length;
+
+    const all = within(group).getByRole('button', { name: `All ${projectsData.length}` });
+    const wood = within(group).getByRole('button', { name: `Wood ${woodCount}` });
+    expect(all.getAttribute('aria-pressed')).toBe('true');
+    expect(wood.getAttribute('aria-pressed')).toBe('false');
+
+    fireEvent.click(wood);
+    expect(wood.getAttribute('aria-pressed')).toBe('true');
+    expect(all.getAttribute('aria-pressed')).toBe('false');
+  });
+
+  it('still opens a project from its link when the filter hides its card', async () => {
+    const laserProject = projectsData.find((project) => project.kind === 'laser');
+    const memory = renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: /^Wood/ }));
+    expect(screen.queryByRole('heading', { level: 2, name: laserProject.title })).toBeNull();
+
+    memory.navigate(`/project/${laserProject.id}`);
+
+    expect(await screen.findByRole('dialog', { name: laserProject.title })).toBeDefined();
+  });
+
   it('gives every project a heading that links to its page', () => {
     renderAt('/');
     const heading = screen.getByRole('heading', { level: 2, name: 'MCM Coffee Table' });

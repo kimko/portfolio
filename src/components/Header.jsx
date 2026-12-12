@@ -1,9 +1,17 @@
-import { Flex, Heading, Text } from '@chakra-ui/react';
+import { Box, Button, ButtonGroup, Flex, Heading } from '@chakra-ui/react';
 import { motion } from 'framer-motion';
 
 const MotionFlex = motion.create(Flex);
 
-export default function Header({ projectCount }) {
+const KINDS = [
+  { value: 'all', label: 'All' },
+  { value: 'wood', label: 'Wood' },
+  { value: 'laser', label: 'Laser' },
+];
+
+export default function Header({ projects, kind, onKindChange }) {
+  const countOf = (value) => (value === 'all' ? projects.length : projects.filter((p) => p.kind === value).length);
+
   return (
     <MotionFlex
       as="header"
@@ -12,7 +20,9 @@ export default function Header({ projectCount }) {
       transition={{ duration: 0.5 }}
       align="baseline"
       justify="space-between"
-      gap={4}
+      wrap="wrap"
+      columnGap={4}
+      rowGap={4}
       borderBottom="1px solid"
       borderColor="line"
       pt={{ base: 4, md: 6 }}
@@ -29,16 +39,36 @@ export default function Header({ projectCount }) {
       >
         Woodworks
       </Heading>
-      <Text
-        fontFamily="mono"
-        fontSize="xs"
-        textTransform="uppercase"
-        letterSpacing="0.12em"
-        color="inkSoft"
-        whiteSpace="nowrap"
-      >
-        {projectCount} projects
-      </Text>
+      <ButtonGroup aria-label="Show projects" size="sm" variant="outline" isAttached>
+        {KINDS.map(({ value, label }) => {
+          const isChosen = value === kind;
+          return (
+            <Button
+              key={value}
+              aria-pressed={isChosen}
+              onClick={() => onKindChange(value)}
+              fontFamily="mono"
+              fontSize="xs"
+              fontWeight="500"
+              textTransform="uppercase"
+              letterSpacing="0.12em"
+              borderRadius="2px"
+              border="1px solid"
+              borderColor={isChosen ? 'ink' : 'line'}
+              zIndex={isChosen ? 1 : undefined}
+              bg={isChosen ? 'ink' : 'transparent'}
+              color={isChosen ? 'paper' : 'inkSoft'}
+              _hover={{ bg: isChosen ? 'ink' : 'line' }}
+              _active={{ bg: isChosen ? 'ink' : 'line' }}
+            >
+              {label}
+              <Box as="span" ml={2} opacity={0.6}>
+                {countOf(value)}
+              </Box>
+            </Button>
+          );
+        })}
+      </ButtonGroup>
     </MotionFlex>
   );
 }
