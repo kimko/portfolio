@@ -10,7 +10,7 @@ function ImagePlaceholder() {
   return <Center w="100%" h="100%" bgGradient="linear(135deg, #E8DCC8 0%, #D4C4A8 50%, #C4B090 100%)" />;
 }
 
-export default function ProjectCard({ project, index, gridColumn }) {
+export default function ProjectCard({ project, index }) {
   const [loaded, setLoaded] = useState(false);
   const [imgError, setImgError] = useState(false);
 
@@ -29,7 +29,6 @@ export default function ProjectCard({ project, index, gridColumn }) {
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.45, delay: index * 0.08 }}
-      gridColumn={gridColumn}
       onMouseEnter={prefetchAssets}
       onTouchStart={prefetchAssets}
       sx={{
@@ -46,7 +45,7 @@ export default function ProjectCard({ project, index, gridColumn }) {
         className="card-media"
         overflow="hidden"
         position="relative"
-        h={{ base: '240px', md: '280px' }}
+        aspectRatio="4 / 5"
         borderRadius="4px"
         bg="line"
       >
