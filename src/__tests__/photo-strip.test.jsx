@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { Router } from 'wouter';
 import { memoryLocation } from 'wouter/memory-location';
@@ -6,14 +6,15 @@ import { ChakraProvider } from '@chakra-ui/react';
 import { AppContent } from '../App';
 import theme from '../theme';
 
-vi.mock('../components/ModelViewer', () => ({
-  default: () => <div data-testid="mock-model-viewer">3D Model</div>,
-}));
-
-const { projects } = vi.hoisted(() => {
+const { projects, model } = vi.hoisted(() => {
   const photo = (key, alt, stage, day) => ({ key, thumb: `${key}.webp`, full: `full-${key}.webp`, blur: '', alt, stage, day });
   const cover = photo('hero', 'Cabinet render', 'plan');
+  const model = {};
+  model.loaded = new Promise((resolve) => {
+    model.finishLoading = resolve;
+  });
   return {
+    model,
     projects: [
       {
         id: 'cabinet',
@@ -38,11 +39,29 @@ const { projects } = vi.hoisted(() => {
         techniques: [],
         images: [photo('hero', 'Finished stool'), photo('detail-1', 'Seat')],
       },
+      {
+        id: 'bench',
+        title: 'Bench',
+        description: 'A bench.',
+        hero: photo('hero', 'Finished bench'),
+        materials: ['Ash'],
+        techniques: [],
+        images: [
+          photo('hero', 'Finished bench'),
+          { key: 'bench_preview', is3D: true, url: 'bench.fbx', thumb: 'bench_preview.webp', alt: 'Bench model' },
+          photo('detail-1', 'Bench legs'),
+        ],
+      },
     ],
   };
 });
 
 vi.mock('../data/projects', () => ({ projects }));
+
+vi.mock('../components/ModelViewer', () => ({
+  default: () => <div data-testid="mock-model-viewer">3D Model</div>,
+  preloadModel: () => model.loaded,
+}));
 
 const renderAt = (path) =>
   render(
@@ -79,5 +98,22 @@ describe('Photo strip phases', () => {
     expect(within(strip).getAllByRole('button')).toHaveLength(2);
     expect(screen.queryByText('Plan')).toBeNull();
     expect(screen.queryByText('Final')).toBeNull();
+  });
+});
+
+describe('3D models in the photo strip', () => {
+  it('skips a 3D model until it has finished loading in the background', async () => {
+    renderAt('/project/bench');
+    const strip = await screen.findByRole('list', { name: 'Photos and 3D models' });
+    expect(within(strip).getAllByRole('button')).toHaveLength(2);
+
+    fireEvent.keyDown(window, { key: 'ArrowRight' });
+    expect(await screen.findByText('Bench legs')).toBeDefined();
+
+    model.finishLoading();
+    expect(await within(strip).findByRole('button', { name: '3D model 2 of 3: Bench model' })).toBeDefined();
+
+    fireEvent.keyDown(window, { key: 'ArrowLeft' });
+    expect(await screen.findByTestId('mock-model-viewer')).toBeDefined();
   });
 });

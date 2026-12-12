@@ -9,6 +9,7 @@ import projectsData from '../data/projects.json';
 
 vi.mock('../components/ModelViewer', () => ({
   default: () => <div data-testid="mock-model-viewer">3D Model</div>,
+  preloadModel: async () => {},
 }));
 
 const nightstands = projectsData.find((project) => project.id === 'shaker-nightstands');

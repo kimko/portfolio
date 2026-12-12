@@ -8,7 +8,8 @@ import theme from '../theme';
 
 // Mock the 3D ModelViewer so it doesn't crash without WebGL
 vi.mock('../components/ModelViewer', () => ({
-  default: () => <div data-testid="mock-model-viewer">3D Model</div>
+  default: () => <div data-testid="mock-model-viewer">3D Model</div>,
+  preloadModel: async () => {},
 }));
 
 describe('App Routing', () => {

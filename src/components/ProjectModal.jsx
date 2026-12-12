@@ -22,7 +22,9 @@ import ProjectTags from './ProjectTags';
 import LoadingMessage from './LoadingMessage';
 import { groupPhotos, phaseOf } from './photoGroups';
 
-const ModelViewer = lazy(() => import('./ModelViewer'));
+let modelViewerModule;
+const loadModelViewer = () => (modelViewerModule ??= import('./ModelViewer'));
+const ModelViewer = lazy(loadModelViewer);
 
 const MotionBox = motion.create(Box);
 
@@ -253,6 +255,15 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   const currentPhase = photoGroups.length > 1 && currentImage ? phaseOf(currentImage) : null;
   const imageKey = currentImage ? currentImage.url || currentImage.full : null;
 
+  const [loadedModels, setLoadedModels] = useState(() => new Set());
+  const isShown = (image, index) => !image.is3D || loadedModels.has(image.url) || index === selectedIndex;
+  const stripGroups = photoGroups
+    .map((group) => ({ ...group, items: group.items.filter(({ image, index }) => isShown(image, index)) }))
+    .filter((group) => group.items.length > 0);
+  const shownIndexes = stripGroups.flatMap((group) => group.items.map(({ index }) => index));
+  const previousIndex = shownIndexes[shownIndexes.indexOf(selectedIndex) - 1];
+  const nextIndex = shownIndexes[shownIndexes.indexOf(selectedIndex) + 1];
+
   const [loadedKey, setLoadedKey] = useState(null);
   const [zoom, setZoom] = useState({ key: null, level: 1 });
   const imageLoaded = loadedKey === imageKey;
@@ -261,15 +272,15 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     setZoom({ key: imageKey, level: Math.min(MAX_ZOOM, Math.max(1, zoomLevel + delta)) });
 
   const showImage = (index) => {
-    if (!project || index < 0 || index >= imageCount || index === selectedIndex) return;
+    if (!project || index === undefined || index === selectedIndex) return;
     const path = index === 0 ? `/project/${project.id}` : `/project/${project.id}/image/${index + 1}`;
     setLocation(path, { replace: true });
   };
 
   const onArrowKey = useEffectEvent((event) => {
     if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key === 'ArrowRight') showImage(selectedIndex + 1);
-    if (event.key === 'ArrowLeft') showImage(selectedIndex - 1);
+    if (event.key === 'ArrowRight') showImage(nextIndex);
+    if (event.key === 'ArrowLeft') showImage(previousIndex);
   });
 
   useEffect(() => {
@@ -282,7 +293,11 @@ export default function ProjectModal({ project, isOpen, onClose }) {
   useEffect(() => {
     if (isOpen && activeProject && activeProject.images) {
       activeProject.images.forEach((img) => {
-        if (!img.is3D && img.full) {
+        if (img.is3D) {
+          loadModelViewer()
+            .then(({ preloadModel }) => preloadModel(img.url))
+            .then(() => setLoadedModels((urls) => new Set(urls).add(img.url)));
+        } else if (img.full) {
           const image = new window.Image();
           image.src = img.full;
         }
@@ -334,8 +349,8 @@ export default function ProjectModal({ project, isOpen, onClose }) {
     if (swipeStartX.current === null || zoomLevel > 1) return;
     const distance = event.changedTouches[0].clientX - swipeStartX.current;
     swipeStartX.current = null;
-    if (distance < -SWIPE_DISTANCE) showImage(selectedIndex + 1);
-    else if (distance > SWIPE_DISTANCE) showImage(selectedIndex - 1);
+    if (distance < -SWIPE_DISTANCE) showImage(nextIndex);
+    else if (distance > SWIPE_DISTANCE) showImage(previousIndex);
   };
 
   return (
@@ -481,20 +496,20 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   </>
                 )}
 
-                {isDesktop && selectedIndex > 0 && (
+                {isDesktop && previousIndex !== undefined && (
                   <StepButton
                     side="left"
                     label="Previous photo"
                     icon={<ChevronLeftIcon />}
-                    onClick={() => showImage(selectedIndex - 1)}
+                    onClick={() => showImage(previousIndex)}
                   />
                 )}
-                {isDesktop && selectedIndex < imageCount - 1 && (
+                {isDesktop && nextIndex !== undefined && (
                   <StepButton
                     side="right"
                     label="Next photo"
                     icon={<ChevronRightIcon />}
-                    onClick={() => showImage(selectedIndex + 1)}
+                    onClick={() => showImage(nextIndex)}
                   />
                 )}
 
@@ -548,7 +563,7 @@ export default function ProjectModal({ project, isOpen, onClose }) {
                   p="4px"
                   sx={{ scrollbarWidth: 'none', '&::-webkit-scrollbar': { display: 'none' } }}
                 >
-                  {photoGroups.map((group, groupIndex) => (
+                  {stripGroups.map((group, groupIndex) => (
                     <Flex
                       as="li"
                       key={group.label ?? 'all'}
